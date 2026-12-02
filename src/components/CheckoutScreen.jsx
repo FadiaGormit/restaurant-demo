@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { restaurant, dishes } from "../data";
-import { LOCK_SECONDS, buildSlots, computeFees, eur, hhmm } from "../pricing";
+import { LOCK_SECONDS, buildSlots, computeFees, eur, feeLabel, hhmm } from "../pricing";
 import { Back, Plus, Minus, Lock, Info } from "./Icons";
 
 function Bars({ level }) {
@@ -28,6 +28,7 @@ export default function CheckoutScreen({ qty, setQty, scenario, expireSignal, on
   const fees = computeFees(subtotal, slot.fee, restaurant.minOrder);
   const asapFees = computeFees(subtotal, slots[0].fee, restaurant.minOrder);
   const saved = Math.max(0, asapFees.total - fees.total);
+  const savedPct = asapFees.total > 0 ? Math.round((saved / asapFees.total) * 100) : 0;
 
   const expired = lockLeft <= 0 || expireSignal > handledSignal;
   const stale = priced !== scenario; // the load changed since these prices were computed
@@ -46,7 +47,7 @@ export default function CheckoutScreen({ qty, setQty, scenario, expireSignal, on
 
   function pay() {
     setPaying(true);
-    setTimeout(() => onPay({ slot, fees, saved, lines: lines.map((d) => ({ ...d, qty: qty[d.id] })) }), 1400);
+    setTimeout(() => onPay({ slot, fees, saved, savedPct, lines: lines.map((d) => ({ ...d, qty: qty[d.id] })) }), 1400);
   }
 
   const mm = String(Math.floor(lockLeft / 60)).padStart(2, "0");
@@ -111,9 +112,9 @@ export default function CheckoutScreen({ qty, setQty, scenario, expireSignal, on
                 <span className={`demand demand-${s.level.key}`}><Bars level={s.level} /> {s.level.label}</span>
               </span>
               <span className="slot-price">
-                <strong>{eur(s.fee)}</strong>
+                <strong className={s.free ? "is-free" : ""}>{feeLabel(s.fee)}</strong>
                 {s.saving > 0 ? <span className="saving">−{eur(s.saving)}</span> : <span className="slot-sub">frais</span>}
-                {s.best && <span className="best">Meilleur prix</span>}
+                {s.best && <span className="best">{s.free ? "Livraison offerte" : "Meilleur prix"}</span>}
               </span>
             </button>
           ))}
@@ -136,11 +137,16 @@ export default function CheckoutScreen({ qty, setQty, scenario, expireSignal, on
       <section className="block">
         <h2>Récapitulatif</h2>
         <div className="row"><span>Sous-total</span><span>{eur(fees.subtotal)}</span></div>
-        <div className="row"><span>Livraison ({slot.asap ? "dès que possible" : hhmm(slot.time)})</span><span>{eur(fees.delivery)}</span></div>
+        <div className="row"><span>Livraison ({slot.asap ? "dès que possible" : hhmm(slot.time)})</span><span className={fees.delivery === 0 ? "is-free" : ""}>{feeLabel(fees.delivery)}</span></div>
         <div className="row"><span>Frais de service</span><span>{eur(fees.service)}</span></div>
         {fees.small > 0 && <div className="row"><span>Frais de petite commande</span><span>{eur(fees.small)}</span></div>}
         <div className="row total"><span>Total</span><span>{eur(fees.total)}</span></div>
-        {saved > 0.001 && <p className="saved-chip">Vous économisez {eur(saved)} par rapport à « dès que possible »</p>}
+        {saved > 0.001 && (
+          <div className="saved-chip">
+            <strong>−{eur(saved)}</strong>
+            <span>Vous économisez {savedPct} % par rapport à « dès que possible »</span>
+          </div>
+        )}
         {toFree > 0 && (
           <p className="nudge">Ajoutez {eur(toFree)} pour supprimer les frais de petite commande (2,00 €).</p>
         )}

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { restaurant, CATEGORIES, dishes } from "../data";
-import { buildSlots, eur, hhmm } from "../pricing";
+import { buildSlots, eur, feeLabel, hhmm } from "../pricing";
 import { Back, Plus, Minus, Star } from "./Icons";
 
 function Stepper({ dish, qty, onChange }) {
@@ -25,19 +25,20 @@ function TimePriceTeaser({ scenario }) {
   const slots = buildSlots(scenario, new Date());
   const max = Math.max(...slots.map((s) => s.fee));
   const best = slots.find((s) => s.best);
+  const from = Math.min(...slots.map((s) => s.fee));
   return (
     <section className="teaser" aria-label="Prix de livraison selon l'heure">
       <div className="teaser-head">
-        <strong>Livraison à partir de {eur(Math.min(...slots.map((s) => s.fee)))}</strong>
+        <strong>{from === 0 ? `Livraison offerte à ${hhmm(best.time)}` : `Livraison à partir de ${eur(from)}`}</strong>
         <span className="teaser-sub">
-          {best ? `Choisissez ${hhmm(best.time)} et économisez ${eur(best.saving)}` : "Le prix varie selon l'heure choisie"}
+          {best ? (best.free ? `Au lieu de ${eur(slots[0].fee)} si vous la voulez maintenant` : `Au lieu de ${eur(slots[0].fee)} maintenant : −${eur(best.saving)}`) : "Le prix varie selon l'heure choisie"}
         </span>
       </div>
       <div className="teaser-bars" role="img" aria-label="Frais de livraison par créneau">
         {slots.map((s) => (
           <div key={s.id} className={`teaser-col ${s.best ? "is-best" : ""}`}>
-            <span className="teaser-fee">{eur(s.fee)}</span>
-            <span className="teaser-bar" style={{ height: `${14 + (s.fee / max) * 62}px` }} />
+            <span className={`teaser-fee ${s.free ? "is-free" : ""}`}>{feeLabel(s.fee)}</span>
+            <span className="teaser-bar" style={{ height: `${s.free ? 10 : 22 + (s.fee / max) * 54}px` }} />
             <span className="teaser-time">{s.asap ? "Dès que possible" : hhmm(s.time)}</span>
           </div>
         ))}

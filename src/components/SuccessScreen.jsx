@@ -1,9 +1,9 @@
 import { restaurant } from "../data";
-import { eur, hhmm } from "../pricing";
+import { eur, feeLabel, hhmm } from "../pricing";
 import { Check } from "./Icons";
 
 export default function SuccessScreen({ order, onNew, onDemo }) {
-  const { slot, fees, saved, lines } = order;
+  const { slot, fees, saved, savedPct, lines } = order;
   return (
     <div className="screen success">
       <button className="demo-pill demo-pill-abs" onClick={onDemo}>Démo</button>
@@ -17,7 +17,7 @@ export default function SuccessScreen({ order, onNew, onDemo }) {
       {saved > 0.001 && (
         <div className="saved-card">
           <strong>{eur(saved)} économisés</strong>
-          <span>en choisissant ce créneau plus calme</span>
+          <span>en choisissant ce créneau plus calme, soit −{savedPct} % sur votre commande</span>
         </div>
       )}
 
@@ -25,7 +25,7 @@ export default function SuccessScreen({ order, onNew, onDemo }) {
         {lines.map((l) => (
           <div key={l.id} className="row"><span>{l.qty} × {l.name}</span><span>{eur(l.price * l.qty)}</span></div>
         ))}
-        <div className="row"><span>Livraison</span><span>{eur(fees.delivery)}</span></div>
+        <div className="row"><span>Livraison</span><span className={fees.delivery === 0 ? "is-free" : ""}>{feeLabel(fees.delivery)}</span></div>
         <div className="row"><span>Frais de service</span><span>{eur(fees.service)}</span></div>
         {fees.small > 0 && <div className="row"><span>Frais de petite commande</span><span>{eur(fees.small)}</span></div>}
         <div className="row total"><span>Total payé</span><span>{eur(fees.total)}</span></div>
