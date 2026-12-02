@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { restaurant, CATEGORIES, dishes } from "../data";
 import { buildSlots, eur, feeLabel, hhmm } from "../pricing";
 import { Back, Plus, Minus, Star } from "./Icons";
@@ -49,6 +49,21 @@ function TimePriceTeaser({ scenario }) {
 
 export default function RestaurantScreen({ qty, setQty, subtotal, count, scenario, onCheckout, onDemo }) {
   const [tab, setTab] = useState(CATEGORIES[0]);
+
+  // The highlighted tab follows the section being read.
+  useEffect(() => {
+    function onScroll() {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      let current = CATEGORIES[0];
+      for (const c of CATEGORIES) {
+        const el = document.getElementById(`cat-${c}`);
+        if (el && el.getBoundingClientRect().top <= 120) current = c;
+      }
+      setTab(atBottom ? CATEGORIES[CATEGORIES.length - 1] : current);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   function goTo(cat) {
     setTab(cat);
