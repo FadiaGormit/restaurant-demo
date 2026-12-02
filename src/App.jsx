@@ -13,6 +13,7 @@ export default function App() {
   const [expireSignal, setExpireSignal] = useState(0);
   const [order, setOrder] = useState(null);
   const [showDemo, setShowDemo] = useState(false);
+  const [now, setNow] = useState(() => new Date()); // one clock for the teaser and the basket slots
 
   function setQty(id, n) {
     setQtyState((q) => {
@@ -33,6 +34,13 @@ export default function App() {
     window.scrollTo(0, 0);
   }, [current]);
 
+  // Keep the menu teaser's times current while the user browses.
+  useEffect(() => {
+    if (current !== "menu") return;
+    const t = setInterval(() => setNow(new Date()), 30000);
+    return () => clearInterval(t);
+  }, [current]);
+
   function reset() {
     setQtyState({});
     setOrder(null);
@@ -49,7 +57,8 @@ export default function App() {
           subtotal={subtotal}
           count={count}
           scenario={scenario}
-          onCheckout={() => setScreen("checkout")}
+          now={now}
+          onCheckout={() => { setNow(new Date()); setScreen("checkout"); }}
           onDemo={() => setShowDemo(true)}
         />
       )}
@@ -58,6 +67,8 @@ export default function App() {
           qty={qty}
           setQty={setQty}
           scenario={scenario}
+          now={now}
+          onRefreshTime={() => setNow(new Date())}
           expireSignal={expireSignal}
           onBack={() => setScreen("menu")}
           onPay={(o) => { setOrder(o); setScreen("success"); }}

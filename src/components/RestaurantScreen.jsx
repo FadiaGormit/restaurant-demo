@@ -21,8 +21,8 @@ function Stepper({ dish, qty, onChange }) {
 }
 
 // The entry point of the feature: the delivery price depends on when you choose to be delivered.
-function TimePriceTeaser({ scenario }) {
-  const slots = buildSlots(scenario, new Date());
+function TimePriceTeaser({ scenario, now }) {
+  const slots = buildSlots(scenario, now);
   const max = Math.max(...slots.map((s) => s.fee));
   const best = slots.find((s) => s.best);
   const from = Math.min(...slots.map((s) => s.fee));
@@ -47,7 +47,7 @@ function TimePriceTeaser({ scenario }) {
   );
 }
 
-export default function RestaurantScreen({ qty, setQty, subtotal, count, scenario, onCheckout, onDemo }) {
+export default function RestaurantScreen({ qty, setQty, subtotal, count, scenario, now, onCheckout, onDemo }) {
   const [tab, setTab] = useState(CATEGORIES[0]);
 
   // The highlighted tab follows the section being read.
@@ -86,7 +86,7 @@ export default function RestaurantScreen({ qty, setQty, subtotal, count, scenari
         </p>
       </div>
 
-      <TimePriceTeaser scenario={scenario} />
+      <TimePriceTeaser scenario={scenario} now={now} />
 
       <nav className="tabs" aria-label="Catégories">
         {CATEGORIES.map((c) => (
