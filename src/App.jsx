@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { dishes } from "./data";
+import { dishes, MAX_QTY } from "./data";
 import RestaurantScreen from "./components/RestaurantScreen";
 import CheckoutScreen from "./components/CheckoutScreen";
 import SuccessScreen from "./components/SuccessScreen";
@@ -16,7 +16,7 @@ export default function App() {
 
   function setQty(id, n) {
     setQtyState((q) => {
-      const next = { ...q, [id]: Math.max(0, n) };
+      const next = { ...q, [id]: Math.min(MAX_QTY, Math.max(0, n)) };
       if (next[id] === 0) delete next[id];
       return next;
     });

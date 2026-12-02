@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { restaurant, dishes } from "../data";
+import { restaurant, dishes, MAX_QTY } from "../data";
 import { LOCK_SECONDS, buildSlots, computeFees, eur, feeLabel, hhmm } from "../pricing";
 import { Back, Plus, Minus, Lock, Info } from "./Icons";
 
@@ -90,7 +90,7 @@ export default function CheckoutScreen({ qty, setQty, scenario, expireSignal, on
             <div className="stepper stepper-inline">
               <button aria-label={`Retirer un ${d.name}`} onClick={() => setQty(d.id, qty[d.id] - 1)}><Minus /></button>
               <span>{qty[d.id]}</span>
-              <button aria-label={`Ajouter un ${d.name}`} onClick={() => setQty(d.id, qty[d.id] + 1)}><Plus /></button>
+              <button aria-label={`Ajouter un ${d.name}`} disabled={qty[d.id] >= MAX_QTY} onClick={() => setQty(d.id, qty[d.id] + 1)}><Plus /></button>
             </div>
           </div>
         ))}
