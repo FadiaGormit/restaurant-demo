@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { restaurant, CATEGORIES, dishes, MAX_QTY } from "../data";
 import { buildSlots, eur, feeLabel, hhmm } from "../pricing";
-import { Back, Plus, Minus, Star } from "./Icons";
+import { Plus, Minus, Star } from "./Icons";
 
 function Stepper({ dish, qty, onChange }) {
   if (qty === 0) {
@@ -74,7 +74,6 @@ export default function RestaurantScreen({ qty, setQty, subtotal, count, scenari
     <div className="screen">
       <header className="hero">
         <div className="hero-art" aria-hidden="true">🍕 🍝 🍷</div>
-        <button className="round-btn hero-back" aria-label="Retour"><Back /></button>
         <button className="demo-pill" onClick={onDemo}>Démo</button>
       </header>
 
