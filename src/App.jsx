@@ -1,57 +1,74 @@
 import { useState } from "react";
-import { dishes, deliveryInfo } from "./data";
-import Menu from "./components/Menu";
-import Cart from "./components/Cart";
-import PaymentModal from "./components/PaymentModal";
+import { dishes } from "./data";
+import RestaurantScreen from "./components/RestaurantScreen";
+import CheckoutScreen from "./components/CheckoutScreen";
+import SuccessScreen from "./components/SuccessScreen";
+import DemoSheet from "./components/DemoSheet";
 import "./App.css";
 
 export default function App() {
-  const [cart, setCart] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [showPayment, setShowPayment] = useState(false);
+  const [screen, setScreen] = useState("menu"); // menu | checkout | success
+  const [qty, setQtyState] = useState({});
+  const [scenario, setScenario] = useState("evening");
+  const [expireSignal, setExpireSignal] = useState(0);
+  const [order, setOrder] = useState(null);
+  const [showDemo, setShowDemo] = useState(false);
 
-  function addToCart(dish) {
-    setCart([...cart, { ...dish, quantity: 1 }]);
+  function setQty(id, n) {
+    setQtyState((q) => {
+      const next = { ...q, [id]: Math.max(0, n) };
+      if (next[id] === 0) delete next[id];
+      return next;
+    });
   }
 
-  function removeFromCart(id) {
-    setCart(cart.filter((item) => item.id === id));
-  }
+  const count = Object.values(qty).reduce((s, n) => s + n, 0);
+  const subtotal = dishes.reduce((s, d) => s + d.price * (qty[d.id] ?? 0), 0);
 
-  const cartCount = cart.length;
+  // An empty basket sends the user back to the menu.
+  const current = screen === "checkout" && count === 0 ? "menu" : screen;
+
+  function reset() {
+    setQtyState({});
+    setOrder(null);
+    setScreen("menu");
+    setScenario("evening");
+  }
 
   return (
-    <div className="app">
-      <header className="app-header">
-        <div style={{display:"flex",alignItems:"center",gap:"12px"}}>
-          <img src={`${import.meta.env.BASE_URL}deliveroo-logo.png`} alt="Deliveroo" height="36" />
-          <h1>roo<span style={{color:"#1a271f"}}>food</span></h1>
-          <span className="delivery-eta">
-            <span className="eta-dot" />
-            <span className="eta-icon">🛵</span>
-            Delivery in {deliveryInfo.etaMin}–{deliveryInfo.etaMax} min
-          </span>
-        </div>
-        <div className="cart-badge-wrapper">
-          <span className="cart-icon">🛒</span>
-          {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
-        </div>
-      </header>
-
-      <main className="app-main">
-        <Menu
-          dishes={dishes}
-          selectedCategory={selectedCategory}
-          onCategoryChange={setSelectedCategory}
-          onAddToCart={addToCart}
+    <div className="phone">
+      {current === "menu" && (
+        <RestaurantScreen
+          qty={qty}
+          setQty={setQty}
+          subtotal={subtotal}
+          count={count}
+          scenario={scenario}
+          onCheckout={() => setScreen("checkout")}
+          onDemo={() => setShowDemo(true)}
         />
-        <Cart cart={cart} onRemove={removeFromCart} onCheckout={() => setShowPayment(true)} />
-      </main>
-      {showPayment && (
-        <PaymentModal
-          cart={cart}
-          onClose={() => setShowPayment(false)}
-          onSuccess={() => { setCart([]); setShowPayment(false); }}
+      )}
+      {current === "checkout" && (
+        <CheckoutScreen
+          qty={qty}
+          setQty={setQty}
+          scenario={scenario}
+          expireSignal={expireSignal}
+          onBack={() => setScreen("menu")}
+          onPay={(o) => { setOrder(o); setScreen("success"); }}
+          onDemo={() => setShowDemo(true)}
+        />
+      )}
+      {current === "success" && order && (
+        <SuccessScreen order={order} onNew={reset} onDemo={() => setShowDemo(true)} />
+      )}
+      {showDemo && (
+        <DemoSheet
+          scenario={scenario}
+          onScenario={setScenario}
+          onExpire={() => setExpireSignal((n) => n + 1)}
+          onReset={reset}
+          onClose={() => setShowDemo(false)}
         />
       )}
     </div>

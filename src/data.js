@@ -1,19 +1,26 @@
-export const deliveryInfo = {
-  etaMin: 25,
-  etaMax: 35, // average delivery estimate, in minutes
+// Fictional restaurant used for the "Le prix du temps" prototype.
+export const restaurant = {
+  name: "Trattoria Roma",
+  cuisine: "Italien · Pizzas · Pâtes",
+  rating: "4,6",
+  reviews: "252",
+  distance: "1,2 km",
+  minOrder: 15,
 };
 
+export const CATEGORIES = ["Entrées", "Plats", "Desserts"];
+
 export const dishes = [
-  { id: 1, name: "Bruschetta", description: "Toasted bread with tomatoes, garlic and fresh basil", price: 6.5, category: "Starters", emoji: "🍞" },
-  { id: 2, name: "Soup of the Day", description: "Ask your waiter for today's homemade soup", price: 5.0, category: "Starters", emoji: "🍲" },
-  { id: 3, name: "Garlic Prawns", description: "Sautéed king prawns in garlic butter and white wine", price: 9.5, category: "Starters", emoji: "🦐" },
-  { id: 4, name: "Caesar Salad", description: "Romaine lettuce, parmesan, croutons and Caesar dressing", price: 7.0, category: "Starters", emoji: "🥗" },
-  { id: 5, name: "Classic Burger", description: "Beef patty, cheddar, lettuce, tomato and pickles", price: 14.0, category: "Mains", emoji: "🍔" },
-  { id: 6, name: "Grilled Salmon", description: "Atlantic salmon with lemon butter sauce and seasonal vegetables", price: 18.5, category: "Mains", emoji: "🐟" },
-  { id: 7, name: "Margherita Pizza", description: "San Marzano tomato sauce, fresh mozzarella and basil", price: 13.0, category: "Mains", emoji: "🍕" },
-  { id: 8, name: "Mushroom Risotto", description: "Arborio rice with wild mushrooms, white wine and parmesan", price: 15.0, category: "Mains", emoji: "🍚" },
-  { id: 9, name: "Chicken Tikka Masala", description: "Tender chicken in a rich tomato and cream sauce with rice", price: 16.0, category: "Mains", emoji: "🍛" },
-  { id: 10, name: "Chocolate Lava Cake", description: "Warm chocolate cake with a molten centre and vanilla ice cream", price: 7.5, category: "Desserts", emoji: "🍫" },
-  { id: 11, name: "Crème Brûlée", description: "Classic French vanilla custard with a caramelised sugar crust", price: 6.5, category: "Desserts", emoji: "🍮" },
-  { id: 12, name: "Tiramisu", description: "Italian coffee-soaked ladyfingers with mascarpone cream", price: 7.0, category: "Desserts", emoji: "☕" },
+  { id: 1, name: "Bruschetta", description: "Pain grillé, tomates fraîches, ail et basilic", price: 6.5, category: "Entrées", emoji: "🍞", tint: "#FDF0D5" },
+  { id: 2, name: "Velouté du jour", description: "Soupe maison, demandez la recette du moment", price: 5.0, category: "Entrées", emoji: "🍲", tint: "#FFE7D6" },
+  { id: 3, name: "Gambas à l'ail", description: "Gambas sautées au beurre d'ail et vin blanc", price: 9.5, category: "Entrées", emoji: "🦐", tint: "#FFDDD6" },
+  { id: 4, name: "Salade César", description: "Romaine, parmesan, croûtons et sauce César", price: 7.0, category: "Entrées", emoji: "🥗", tint: "#E2F3DA" },
+  { id: 5, name: "Burger classique", description: "Bœuf, cheddar, salade, tomate et cornichons", price: 14.0, category: "Plats", emoji: "🍔", tint: "#FDF0D5" },
+  { id: 6, name: "Saumon grillé", description: "Saumon, beurre citronné et légumes de saison", price: 18.5, category: "Plats", emoji: "🐟", tint: "#FFE0DA" },
+  { id: 7, name: "Pizza Margherita", description: "Sauce tomate San Marzano, mozzarella et basilic", price: 13.0, category: "Plats", emoji: "🍕", tint: "#FFE7D6" },
+  { id: 8, name: "Risotto aux champignons", description: "Riz arborio, champignons, vin blanc et parmesan", price: 15.0, category: "Plats", emoji: "🍚", tint: "#F3EBDD" },
+  { id: 9, name: "Poulet tikka masala", description: "Poulet tendre en sauce tomate crémeuse, riz", price: 16.0, category: "Plats", emoji: "🍛", tint: "#FFEBCF" },
+  { id: 10, name: "Fondant au chocolat", description: "Cœur coulant et glace à la vanille", price: 7.5, category: "Desserts", emoji: "🍫", tint: "#EADBD3" },
+  { id: 11, name: "Crème brûlée", description: "Crème vanillée et croûte de sucre caramélisé", price: 6.5, category: "Desserts", emoji: "🍮", tint: "#FFF1CC" },
+  { id: 12, name: "Tiramisu", description: "Biscuits au café et crème de mascarpone", price: 7.0, category: "Desserts", emoji: "☕", tint: "#EFE3D8" },
 ];
