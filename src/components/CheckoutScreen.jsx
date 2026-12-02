@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { restaurant, dishes } from "../data";
 import { LOCK_SECONDS, buildSlots, computeFees, eur, feeLabel, hhmm } from "../pricing";
 import { Back, Plus, Minus, Lock, Info } from "./Icons";
@@ -19,6 +19,10 @@ export default function CheckoutScreen({ qty, setQty, scenario, expireSignal, on
   const [slotId, setSlotId] = useState(0);
   const [why, setWhy] = useState(false);
   const [paying, setPaying] = useState(false);
+  const payTimer = useRef(null);
+
+  // Leaving the screen (back, demo reset) must cancel a payment in progress, not complete it later.
+  useEffect(() => () => clearTimeout(payTimer.current), []);
 
   const lines = dishes.filter((d) => (qty[d.id] ?? 0) > 0);
   const subtotal = lines.reduce((s, d) => s + d.price * qty[d.id], 0);
@@ -47,7 +51,7 @@ export default function CheckoutScreen({ qty, setQty, scenario, expireSignal, on
 
   function pay() {
     setPaying(true);
-    setTimeout(() => onPay({ slot, fees, saved, savedPct, lines: lines.map((d) => ({ ...d, qty: qty[d.id] })) }), 1400);
+    payTimer.current = setTimeout(() => onPay({ slot, fees, saved, savedPct, lines: lines.map((d) => ({ ...d, qty: qty[d.id] })) }), 1400);
   }
 
   const mm = String(Math.floor(lockLeft / 60)).padStart(2, "0");
@@ -57,7 +61,7 @@ export default function CheckoutScreen({ qty, setQty, scenario, expireSignal, on
   return (
     <div className="screen checkout">
       <header className="topbar">
-        <button className="round-btn" aria-label="Retour" onClick={onBack}><Back /></button>
+        <button className="round-btn" aria-label="Retour" disabled={paying} onClick={onBack}><Back /></button>
         <div>
           <h1>Panier</h1>
           <p>{restaurant.name}</p>
