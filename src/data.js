@@ -8,6 +8,8 @@ export const restaurant = {
   minOrder: 15,
 };
 
+export const MAX_QTY = 10; // per dish
+
 export const CATEGORIES = ["Entrées", "Plats", "Desserts"];
 
 export const dishes = [

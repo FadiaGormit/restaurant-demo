@@ -168,3 +168,5 @@
 .teaser-fee.is-free { color: var(--positive); }
 .slot-price strong.is-free { font-size: 18px; }
 .saved-card strong { font-size: 28px; letter-spacing: -.5px; }
+
+.stepper button:disabled { color: #b8c0c0; cursor: not-allowed; }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { restaurant, CATEGORIES, dishes } from "../data";
+import { restaurant, CATEGORIES, dishes, MAX_QTY } from "../data";
 import { buildSlots, eur, feeLabel, hhmm } from "../pricing";
 import { Back, Plus, Minus, Star } from "./Icons";
 
@@ -15,7 +15,7 @@ function Stepper({ dish, qty, onChange }) {
     <div className="stepper">
       <button aria-label={`Retirer un ${dish.name}`} onClick={() => onChange(qty - 1)}><Minus /></button>
       <span aria-live="polite">{qty}</span>
-      <button aria-label={`Ajouter un ${dish.name}`} onClick={() => onChange(qty + 1)}><Plus /></button>
+      <button aria-label={`Ajouter un ${dish.name}`} disabled={qty >= MAX_QTY} onClick={() => onChange(qty + 1)}><Plus /></button>
     </div>
   );
 }
