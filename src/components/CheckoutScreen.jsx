@@ -11,8 +11,7 @@ function Bars({ level }) {
   );
 }
 
-export default function CheckoutScreen({ qty, setQty, scenario, expireSignal, onBack, onPay, onDemo }) {
-  const [now] = useState(() => new Date());
+export default function CheckoutScreen({ qty, setQty, scenario, now, onRefreshTime, expireSignal, onBack, onPay, onDemo }) {
   const [priced, setPriced] = useState(scenario); // the load the displayed prices were computed from
   const [lockLeft, setLockLeft] = useState(LOCK_SECONDS);
   const [handledSignal, setHandledSignal] = useState(expireSignal); // demo "expire" requests already acknowledged
@@ -40,6 +39,7 @@ export default function CheckoutScreen({ qty, setQty, scenario, expireSignal, on
   }, [expired]);
 
   function refresh() {
+    onRefreshTime(); // slot times move forward with the new prices
     setHandledSignal(expireSignal);
     setPriced(scenario);
     setLockLeft(LOCK_SECONDS);
