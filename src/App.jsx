@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { dishes } from "./data";
 import RestaurantScreen from "./components/RestaurantScreen";
 import CheckoutScreen from "./components/CheckoutScreen";
@@ -27,6 +27,11 @@ export default function App() {
 
   // An empty basket sends the user back to the menu.
   const current = screen === "checkout" && count === 0 ? "menu" : screen;
+
+  // A new screen always starts at the top (otherwise the basket opens mid-page).
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [current]);
 
   function reset() {
     setQtyState({});
